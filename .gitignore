@@ -217,6 +217,9 @@ tempCodeRunnerFile.py
 # Marimo
 marimo/_static/
 marimo/_lsp/
+
+# Browser session used by the educational Instagram example
+.browser-profile/
 __marimo__/
 
 # Streamlit
