@@ -1,16 +1,17 @@
 import argparse
+import random
 import re
 import sys
 import time
 from pathlib import Path
-import random
-
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
 MAX_MENTIONS = 1000
-COOLDOWN = random.randint(30, 90)
+
+COOLDOWN_MIN = 30
+COOLDOWN_MAX = 90
 
 PROFILE_DIR = Path(__file__).resolve().parent / ".browser-profile"
 
@@ -145,9 +146,11 @@ def main() -> int:
 
                     if index < total:
 
-                        print(f"Aguardando {COOLDOWN} segundos...")
+                        cooldown = random.randint(COOLDOWN_MIN, COOLDOWN_MAX)
 
-                        time.sleep(COOLDOWN)
+                        print(f"Cooldown sorteado: {cooldown} segundos.")
+
+                        time.sleep(cooldown)
 
                 except (PlaywrightTimeoutError, RuntimeError) as exc:
 
